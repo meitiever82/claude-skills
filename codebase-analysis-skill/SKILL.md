@@ -2,7 +2,7 @@
 name: codebase-analysis
 description: "TRIGGER when user asks to analyze, document, understand, or review a codebase or code module. Use when user wants to: generate technical docs, trace data flow, analyze algorithms, document data structures, understand architecture, or review code logic. Triggers on: 'analyze code', 'codebase analysis', 'document this code', 'understand this project', 'trace data flow', '算法分析', '代码分析', '代码梳理', '数据结构分析', '技术文档'. DO NOT trigger for: simple file reading, single-function explanation, general coding questions."
 level: 3
-version: "2.1"
+version: "2.2"
 triggers:
   - "codebase analysis"
   - "analyze codebase"
@@ -297,6 +297,40 @@ Note: /init took ~2 minutes. This is a one-time cost.
 - [ ] Zero hallucinations detected
 - [ ] All formulas match code
 
+---
+
+### Phase 8: Diagram Export — Archify Handoff (架构图导出) ⭐ OPTIONAL
+
+After the analysis passes verification, optionally hand the verified findings to **archify**
+to render a polished, interactive architecture diagram. This is a lightweight handoff, not a
+merge: this skill owns *understanding + evidence*; archify owns *visualization*. Skip it
+silently if the user only wants docs, or if archify is unavailable and they don't want a spec.
+
+**Steps**:
+1. Synthesize an archify `architecture` spec (JSON) from the verified module inventory and
+   data-flow: one clear main path, ≤ 12 primary nodes, and **only** relationships that carry a
+   `[VERIFY:]` code citation. Save to `<analysis-output>/diagrams/<project>.architecture.json`.
+2. If archify is installed, validate then deliver (fix only the diagnosed `subject` on failure
+   and rerun — never rewrite the whole diagram):
+   ```bash
+   ARCHIFY="$HOME/.claude/skills/archify"   # or ./.claude/skills/archify
+   node "$ARCHIFY/bin/archify.mjs" validate architecture <spec>.json --quality showcase --json
+   node "$ARCHIFY/bin/archify.mjs" deliver  architecture <spec>.json <out>.html --quality showcase --json
+   ```
+3. If archify is not installed, still write the spec and tell the user how to render it later;
+   do not claim a diagram was produced.
+
+**Non-negotiable**: the diagram is a *projection of the verified evidence*. Never introduce a
+node or edge the analysis did not confirm — same anti-hallucination rule as every other phase.
+
+**See**: `docs/ARCHIFY_EXPORT.md` (mapping table, commands, graceful fallback) and
+`templates/archify_architecture.json` (field-shape reference only — do not copy its facts).
+
+**Checkpoint**:
+- [ ] Every diagram node/edge maps to a verified module/relationship (`[VERIFY:]`)?
+- [ ] One main path, ≤ 12 primary nodes?
+- [ ] Spec validates in archify with 0 diagnostics (when archify is present)?
+
 ## Quality Guarantees
 
 Every analysis document **MUST** include:
@@ -329,7 +363,8 @@ codebase-analysis-skill/
 │   ├── system_overview.md      # Architecture overview
 │   ├── data_structures.md      # Data structure breakdown
 │   ├── algorithm_flow.md       # ⭐ Deep algorithm analysis (v2.0)
-│   └── key_questions.md        # ⭐ Q&A documentation (v2.0)
+│   ├── key_questions.md        # ⭐ Q&A documentation (v2.0)
+│   └── archify_architecture.json  # ⭐ Archify export field-shape template (v2.2)
 ├── verification/               # Verification tools
 │   ├── verify_all_refs.sh      # ⭐ Automated [VERIFY:] tag checker
 │   ├── verify_analysis.sh      # Full analysis verification
@@ -341,7 +376,8 @@ codebase-analysis-skill/
 │   ├── ANALYSIS_FLOW.md        # Progressive refinement explained
 │   ├── INIT_GUIDE.md           # CLAUDE.md handling strategy
 │   ├── PHASE1_ENHANCED.md      # Phase 1 enhanced methodology
-│   └── PHASE4_GUIDE.md         # Algorithm deep dive guide
+│   ├── PHASE4_GUIDE.md         # Algorithm deep dive guide
+│   └── ARCHIFY_EXPORT.md       # ⭐ Phase 8 archify handoff (v2.2)
 └── examples/                   # Usage examples
     └── example-output.md       # Sample output from Voxel-SLAM
 ```

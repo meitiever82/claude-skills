@@ -2,6 +2,19 @@
 
 All notable changes to the codebase-analysis skill will be documented in this file.
 
+## [2.2.0] - 2026-08-31
+
+### Added ⭐
+
+**Archify Handoff (Phase 8, optional)**
+- New optional finishing step: export the verified findings as an **archify** `architecture`
+  spec (JSON), then render a polished interactive HTML diagram via archify.
+- Lightweight handoff, not a merge — this skill still owns understanding + evidence; archify
+  owns visualization. Skips gracefully if archify is not installed (writes the spec anyway).
+- Anti-hallucination preserved: every diagram node/edge must map to a `[VERIFY:]` module/edge.
+- New files: `docs/ARCHIFY_EXPORT.md` (mapping table, commands, fallback) and
+  `templates/archify_architecture.json` (archify-validated field-shape template).
+
 ## [2.1.0] - 2026-03-27
 
 ### Added ⭐

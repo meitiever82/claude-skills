@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "PLACEHOLDER — project runtime architecture",
+    "quality_profile": "showcase",
+    "viewBox": [1120, 620]
+  },
+  "components": [
+    { "id": "input",  "type": "external", "label": "Input source",     "sublabel": "sensors / files", "pos": [60, 230],  "size": [156, 72] },
+    { "id": "entry",  "type": "frontend", "label": "Entry / driver",   "sublabel": "node or CLI",     "pos": [300, 230], "size": [156, 72] },
+    { "id": "core",   "type": "backend",  "label": "Core processor",   "sublabel": "main algorithm",  "pos": [560, 230], "size": [160, 72] },
+    { "id": "output", "type": "external", "label": "Output / consumer","sublabel": "downstream",      "pos": [840, 230], "size": [160, 72] },
+    { "id": "store",  "type": "database", "label": "State / map",      "sublabel": "durable data",    "pos": [490, 400], "size": [156, 72] },
+    { "id": "dep",    "type": "external", "label": "Third-party lib",  "sublabel": "dependency",      "pos": [700, 400], "size": [156, 72] }
+  ],
+  "connections": [
+    { "id": "in-entry",   "from": "input", "to": "entry",  "label": "raw data", "variant": "emphasis" },
+    { "id": "entry-core", "from": "entry", "to": "core",   "label": "frames" },
+    { "id": "core-out",   "from": "core",  "to": "output", "label": "result", "variant": "emphasis" },
+    { "id": "core-store", "from": "core",  "to": "store",  "label": "writes", "fromSide": "bottom", "toSide": "top", "labelDx": -95 },
+    { "id": "core-dep",   "from": "core",  "to": "dep",    "variant": "dashed", "fromSide": "bottom", "toSide": "top" }
+  ],
+  "cards": [
+    { "dot": "cyan",  "title": "Main pipeline", "items": ["One evidence-backed sentence per node role", "Keep to the real data path"] },
+    { "dot": "amber", "title": "Boundaries",    "items": ["External deps and stores called out", "Only relationships with code evidence"] }
+  ]
+}
