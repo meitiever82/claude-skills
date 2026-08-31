@@ -8,7 +8,7 @@
    `IterativeClosestPoint`、`getFinalTransformation`、`getFitnessScore`。
 2. `VoxelGrid`、`removeNaNFromPointCloud`、`NormalEstimation`、搜索半径和距离阈值。
 3. `loadPCDFile`、`loadPLYFile`、源/目标赋值、矩阵应用、保存和公开调用入口。
-4. 相邻头文件、实现、CMake、`.vcxproj`、`.props`、测试和局部 `AGENTS.md`。
+4. 相邻头文件、实现、`CMakeLists.txt`、`colcon`/`ament` 配置、测试和局部 `AGENTS.md`。
 
 生成前记录：算法顺序、实际生效默认值、点云单位、source/target 方向、矩阵组合方式、
 输入格式、输出行为、失败表现、PCL 版本与编译架构。名称不是证据，必须读调用点。
@@ -22,7 +22,7 @@
 | 架构 | 记录发现的自由函数、全局状态或耦合入口 | 单一不可实例化类、嵌套契约类型、全静态分步接口 |
 | 失败 | 记录异常、崩溃、无效值或模糊返回 | 固定 0–5 错误码、英文消息、单位阵失败结果 |
 | 质量 | 记录原指标与矩阵处理 | 有限值检查、统一最终对应评估、明确 source-to-target |
-| 构建 | 记录原标准、版本和组件 | 严格 C++11、PCL 1.11.1 EXACT、指定四组件 |
+| 构建 | 记录原标准、版本和组件 | C++17、PCL 1.14、指定四组件 |
 
 只对实际发现的差异做陈述，不虚构原实现缺陷。
 
@@ -52,14 +52,14 @@
 
 ## 构建
 
-PCL 的 CMake 组件名不带 `pcl_` 前缀。固定 C++11 并使用
-`find_package(PCL 1.11.1 EXACT REQUIRED COMPONENTS io features registration filters)`。
-Visual Studio 环境需确认架构、运行库、工具集和 PCL 路径匹配，禁止混用 Debug/Release 库。
+PCL 的 CMake 组件名不带 `pcl_` 前缀。固定 C++17 并使用
+`find_package(PCL 1.14 REQUIRED COMPONENTS io features registration filters)`。
+Linux/GCC 环境用 `cmake -DCMAKE_BUILD_TYPE=Release` 配置，确认 `find_package` 命中系统 PCL 1.14，禁止混用 Debug/Release 或其它 PCL 版本。
 
 ## 验证矩阵
 
 - 五个必需文件存在且不为空，无占位文本。
-- 所有 C++/CMake 生成文件为 ASCII；无 `argc`、`argv`、中文或 C++14/17 语法。
+- 所有 C++/CMake 生成文件为 ASCII；无 `argc`、`argv`、中文或 C++20+ 语法。
 - 头文件只有一个顶层类；枚举和结构嵌套；所有操作函数声明为 `static`。
 - 每个静态函数有独立完整 Doxygen，覆盖所有参数及返回值。
 - `main()` 包含硬编码 `res/`、`out/`，只调用一个高层静态入口。
@@ -67,4 +67,4 @@ Visual Studio 环境需确认架构、运行库、工具集和 PCL 路径匹配�
 - Release 编译静态库、示例程序和测试，CTest 覆盖错误码 1–3 与三种成功模式。
 - 成功矩阵/指标有限，RMSE 与 fitness 一致，输出点云开关有效，输入点云未被修改。
 
-缺少 PCL 1.11.1 时仍运行静态检查，但最终必须明确说明真实编译与运行测试未完成。
+缺少 PCL 1.14 时仍运行静态检查，但最终必须明确说明真实编译与运行测试未完成。

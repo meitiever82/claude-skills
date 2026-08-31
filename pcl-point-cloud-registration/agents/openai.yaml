@@ -1,4 +1,4 @@
 interface:
   display_name: "PCLPointCloudRegistrationSkill"
-  short_description: "生成并验证 C++11、PCL 1.11.1 点云配准工具类"
-  default_prompt: "使用 $pcl-point-cloud-registration 基于本地项目生成可编译、失败安全的 C++11 / PCL 1.11.1 点云配准工具类。"
+  short_description: "生成并验证 C++17、PCL 1.14 点云配准工具类"
+  default_prompt: "使用 $pcl-point-cloud-registration 基于本地项目生成可编译、失败安全的 C++17 / PCL 1.14 点云配准工具类。"

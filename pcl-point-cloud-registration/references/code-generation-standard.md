@@ -35,7 +35,7 @@
 ## 实现规范
 
 - `.cpp` 第一项 include 必须是对应头文件。
-- 严格使用 C++11；禁止结构化绑定、`std::filesystem`、泛型 lambda、变量模板等新语法。
+- 使用 C++17；结构化绑定、`std::optional`、`if constexpr`、`std::filesystem` 等 C++17 语法可用；避免 C++20 及更新特性，保持克制、不为炫技引入复杂模板。
 - 输入智能指针先检查非空；PCL 输出对象使用智能指针管理；不得修改输入点云。
 - 每个可能失败的步骤返回 `bool` 并写入非空英文 `error_message`。
 - 公开流水线将步骤失败映射到固定 `RegistrationSkillResult::error_code`。
@@ -45,7 +45,7 @@
 
 ## 构建规范
 
-- CMake 固定 `CMAKE_CXX_STANDARD 11`、`CMAKE_CXX_STANDARD_REQUIRED ON` 和
+- CMake 固定 `CMAKE_CXX_STANDARD 17`、`CMAKE_CXX_STANDARD_REQUIRED ON` 和
   `CMAKE_CXX_EXTENSIONS OFF`。
-- 使用 `find_package(PCL 1.11.1 EXACT REQUIRED COMPONENTS io features registration filters)`。
+- 使用 `find_package(PCL 1.14 REQUIRED COMPONENTS io features registration filters)`。
 - 构建静态工具库、示例主程序和冒烟测试；不得下载依赖或隐式切换 PCL 版本。

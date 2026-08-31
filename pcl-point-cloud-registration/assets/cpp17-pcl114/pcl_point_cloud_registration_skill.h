@@ -12,7 +12,7 @@
 namespace pcl_registration_skill {
 
 /**
- * @brief Provides a static C++11 point cloud registration pipeline for PCL 1.11.1.
+ * @brief Provides a static C++17 point cloud registration pipeline for PCL 1.14.
  */
 class PCLPointCloudRegistrationSkill {
  public:

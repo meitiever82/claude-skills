@@ -2,8 +2,8 @@
 
 ## 固定环境
 
-- C++ 标准：严格 C++11，不使用 C++14/17 语法。
-- PCL 版本：1.11.1。
+- C++ 标准：C++17（PCL 1.14 最低要求 C++14）；避免 C++20 及更新语法。
+- PCL 版本：1.14。
 - CMake 组件：`io`、`features`、`registration`、`filters`，链接结果对应
   `pcl_io`、`pcl_features`、`pcl_registration`、`pcl_filters` 及传递依赖。
 - 点类型：`pcl::PointXYZ`。
@@ -15,7 +15,7 @@
 - `main.cpp`：硬编码 `res/` 输入与 `out/` 输出路径，只调用一个高层静态入口。
 - `pcl_point_cloud_registration_skill.h`：唯一顶层类及其嵌套公共类型、静态接口。
 - `pcl_point_cloud_registration_skill.cpp`：全部静态成员实现，不定义自由处理函数。
-- `CMakeLists.txt`：精确 C++11 / PCL 1.11.1 构建配置。
+- `CMakeLists.txt`：精确 C++17 / PCL 1.14 构建配置。
 - `tests/registration_skill_smoke_test.cpp`：三模式、错误码、指标与输出开关测试。
 
 固定文件名不得漂移。命名空间可以适配现有项目，但顶层类名必须为

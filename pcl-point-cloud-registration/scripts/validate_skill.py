@@ -253,10 +253,10 @@ def validate_cpp_directory(directory, errors):
     require_tokens(
         cmake,
         [
-            "CMAKE_CXX_STANDARD 11",
+            "CMAKE_CXX_STANDARD 17",
             "CMAKE_CXX_STANDARD_REQUIRED ON",
             "CMAKE_CXX_EXTENSIONS OFF",
-            "PCL 1.11.1 EXACT REQUIRED",
+            "PCL 1.14 REQUIRED",
             "io",
             "features",
             "registration",
@@ -285,15 +285,16 @@ def validate_cpp_directory(directory, errors):
 
     combined = "\n".join(texts.values())
     forbidden_cpp_tokens = (
-        "std::filesystem",
-        "if constexpr",
-        "std::optional",
-        "std::make_unique",
-        "auto [",
+        "std::span",
+        "std::format",
+        "std::ranges",
+        "co_await",
+        "co_return",
+        "consteval",
     )
     for token in forbidden_cpp_tokens:
         if token in combined:
-            add_error(errors, "生成目录包含非 C++11 标记：{}".format(token))
+            add_error(errors, "生成目录包含非 C++17 标记：{}".format(token))
 
 
 def validate_skill_root(skill_root, errors):
@@ -318,7 +319,7 @@ def validate_skill_root(skill_root, errors):
             "references/code-generation-standard.md",
             "references/output-contract.md",
             "references/workflow-and-validation.md",
-            "assets/cpp11-pcl111",
+            "assets/cpp17-pcl114",
             "scripts/validate_skill.py",
         ],
         str(skill_path),
@@ -347,7 +348,7 @@ def validate_skill_root(skill_root, errors):
             if any(token in content for token in placeholder_tokens):
                 add_error(errors, "发现未完成占位符：{}".format(path))
 
-    validate_cpp_directory(skill_root / "assets" / "cpp11-pcl111", errors)
+    validate_cpp_directory(skill_root / "assets" / "cpp17-pcl114", errors)
 
 
 def parse_arguments():

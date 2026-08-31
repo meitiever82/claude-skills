@@ -2,11 +2,11 @@ cmake_minimum_required(VERSION 3.13)
 
 project(PCLPointCloudRegistrationSkill LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-find_package(PCL 1.11.1 EXACT REQUIRED COMPONENTS
+find_package(PCL 1.14 REQUIRED COMPONENTS
   io
   features
   registration
@@ -36,8 +36,8 @@ target_link_libraries(PCLPointCloudRegistrationSkill
     ${PCL_LIBRARIES}
 )
 
-if(MSVC)
-  target_compile_options(PCLPointCloudRegistrationSkill PUBLIC /utf-8)
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+  target_compile_options(PCLPointCloudRegistrationSkill PRIVATE -Wall -Wextra)
 endif()
 
 add_executable(PCLPointCloudRegistrationExample main.cpp)
